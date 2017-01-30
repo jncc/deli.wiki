@@ -1,11 +1,11 @@
 
 We are working on a proof-of-concept WMS service for Sentinel-2 analysis-ready data. The aim of this implementation is to make a WMS service that is practical and convenient to use. 
 
-As a user, you will use our web app to choose which data products you are interested in. Perhaps you are only interested in a particular area between a particular date range. The appc will then give you a **custom link** giving you access to just those data products you are interested in. 
+As a user, you can use our web app to choose which data products you are interested in. Perhaps you are only interested in a particular area between a particular date range. The app will then give you a **custom link** giving you access to just those data products you are interested in. 
 
 Instead of having to look through the whole list, which will quickly become impractical as the number of Sentinel data products grow, the link will give you a smaller selection of products.
 
-For example, the following selection is likely to be too big to be useful.
+For example, the following selection is likely to be too big to be useful:
 
 #### All the products we currently have available
 `WMS` http://deli-live.eu-west-1.elasticbeanstalk.com/wms/fulldemo 
