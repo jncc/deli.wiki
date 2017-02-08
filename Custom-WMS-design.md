@@ -8,22 +8,31 @@ The reason for this is that WMS services are not friendly or even practical to u
 
 We have not modified the Geoserver or its capabilities in any way. Instead of giving the user the "out-of-the-box" WMS GetCapabilities URL that it provides, we implement our own, which gives a custom and focussed view of the server's capabilities. 
 
-We therefore implement our 
 https://creately.com/diagram/iyukdwns1/eN7SDXVKGT903ZYefabXiSBIQ%3D
 
 Step 1.
 -------
-- The user interacts with the web app and selects the products (scenes) they are interested in.
-- The app generates a custom WMS link 
+- The user interacts with the web app and selects the products (scenes) they are interested in. (WORK IN PROGRESS)
+- The app generates a custom WMS link. This link effectively represents the products the user has selected. It is generated in the manner of a URL-shortener. A 10-character random key is stored in  in persistent storage (Postgres) (WORK IN PROGRESS) as a key to an object representing the user's query. For example, a query object might look like 
+
+`    {
+          dataset: "s2-ard",
+          bbox:  [-15, 45, 15, 65],
+          start: new Date("2016-05-01"),
+          end:   new Date("2016-05-31"),
+     }
+`
 
 Step 2.
 -------
-- The user pastes the custom WMS link into their GIS client.
+- The user pastes the custom WMS link into their GIS client. 
 - The app responds with the custom list of data products with links to the products hosted on the Geoserver.
+
+The query is retrieved from storage using the key in the link, and the WMS GetCapabilities XML response is generated containing the list of just those products matching the query.   
 
 Step 3.
 -------
-- The GIS client requests data products directly from the Geoserver (via a passthrough reverser proxy).
+- The GIS client requests data products from the URLs specified in the GetCapabilities XML response. In this case, the request is not passed to the Node.js server application, but passed directly and transparently to the Geoserver (via the Nginx reverse proxy).
 - The Geoserver responds and serves the products.
 
 
