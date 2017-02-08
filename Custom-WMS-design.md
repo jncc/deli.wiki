@@ -13,7 +13,7 @@ https://creately.com/diagram/iyukdwns1/eN7SDXVKGT903ZYefabXiSBIQ%3D
 Step 1.
 -------
 - The user interacts with the web app and selects the products (scenes) they are interested in. (WORK IN PROGRESS)
-- The app generates a custom WMS link. This link effectively represents the products the user has selected. It is generated in the manner of a URL-shortener. A 10-character random key is stored in  in persistent storage (Postgres) (WORK IN PROGRESS) as a key to an object representing the user's query. For example, a query object might look like 
+- The app generates a custom WMS link. This link effectively represents the products the user has selected. It is generated in the manner of a URL-shortener. A 10-character random key is stored in  in persistent storage (Postgres - WORK IN PROGRESS) as a key to an object representing the user's query. For example, a query object might look like 
 
 `    {
           dataset: "s2-ard",
